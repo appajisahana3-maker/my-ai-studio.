@@ -1,1 +1,351 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #090b14;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 20px;
+  border-bottom: 1px solid #25283a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.tag {
+  font-size: 11px;
+  background: #24203d;
+  padding: 7px 10px;
+  border-radius: 20px;
+  color: #c4b5fd;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 28px 18px;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.sub {
+  color: #9ca3af;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.panel {
+  background: #121624;
+  border: 1px solid #292e43;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+textarea {
+  width: 100%;
+  height: 125px;
+  background: #090d19;
+  border: 1px solid #343950;
+  border-radius: 10px;
+  color: white;
+  padding: 15px;
+  font-size: 15px;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #a78bfa;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.field {
+  flex: 1;
+  min-width: 130px;
+}
+
+label {
+  display: block;
+  color: #b7bdcc;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  background: #090d19;
+  color: white;
+  border: 1px solid #343950;
+  border-radius: 9px;
+}
+
+.upload {
+  border: 1px dashed #68618e;
+  padding: 23px;
+  text-align: center;
+  border-radius: 10px;
+  color: #bdb5e9;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.upload input {
+  display: none;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.generate {
+  width: 100%;
+  margin-top: 22px;
+  background: linear-gradient(100deg,#7c3aed,#4f46e5);
+  color: white;
+  font-size: 16px;
+}
+
+#status {
+  color: #c4b5fd;
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+.preview {
+  min-height: 190px;
+  background: #090d19;
+  border: 1px dashed #343950;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #858ba0;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.preview img,
+.preview video {
+  max-width: 100%;
+  max-height: 350px;
+  border-radius: 9px;
+}
+
+footer {
+  text-align: center;
+  color: #747b8d;
+  padding: 30px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ My AI Studio</div>
+  <div class="tag">AI CREATION STUDIO</div>
+</header>
+
+<main>
+
+<h1>Create something amazing.</h1>
+
+<p class="sub">
+Turn your imagination into videos with AI.
+Your creative studio starts here.
+</p>
+
+<section class="panel">
+
+<h2>✦ Describe your video</h2>
+
+<textarea id="prompt"
+placeholder="Example: A beautiful ancient Indian temple at sunrise, golden sunlight, cinematic camera movement..."></textarea>
+
+<div class="row">
+
+<div class="field">
+<label>Video format</label>
+<select id="ratio">
+<option value="9:16">Portrait (9:16)</option>
+<option value="16:9">Landscape (16:9)</option>
+<option value="1:1">Square (1:1)</option>
+</select>
+</div>
+
+<div class="field">
+<label>Visual style</label>
+<select id="style">
+<option>Cinematic</option>
+<option>Realistic</option>
+<option>Anime</option>
+<option>Fantasy</option>
+<option>3D Animation</option>
+<option>Documentary</option>
+</select>
+</div>
+
+<div class="field">
+<label>Duration</label>
+<select id="duration">
+<option>5 seconds</option>
+<option>10 seconds</option>
+<option>15 seconds</option>
+</select>
+</div>
+
+</div>
+
+<h2 style="margin-top:24px">
+📷 Upload an image (optional)
+</h2>
+
+<label class="upload">
+Tap here to choose an image
+<input type="file" id="image" accept="image/*">
+</label>
+
+<p id="filename"
+style="font-size:12px;color:#aaa;margin-top:10px">
+</p>
+
+<button class="generate" id="generate">
+✦ Generate Video
+</button>
+
+<p id="status"></p>
+
+</section>
+
+<section class="panel">
+
+<h2>Your video workspace</h2>
+
+<div class="preview" id="preview">
+<div>
+<div style="font-size:38px">🎬</div>
+<p>Your generated video will appear here.</p>
+<p style="font-size:12px;margin-top:8px">
+Start by writing a prompt above.
+</p>
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+My AI Studio · Your imagination, powered by AI.
+</footer>
+
+<script>
+
+const promptBox = document.getElementById('prompt');
+const imageInput = document.getElementById('image');
+const status = document.getElementById('status');
+const preview = document.getElementById('preview');
+
+imageInput.addEventListener('change', () => {
+  const file = imageInput.files[0];
+
+  document.getElementById('filename').textContent =
+    file ? file.name : '';
+});
+
+document.getElementById('generate').addEventListener('click', () => {
+
+  const prompt = promptBox.value.trim();
+
+  if (!prompt) {
+    status.textContent =
+      'Please describe the video you want to create.';
+    promptBox.focus();
+    return;
+  }
+
+  status.textContent =
+    'Your prompt is ready! This is demonstration mode. Connect an AI video API to generate real videos.';
+
+  preview.innerHTML =
+    '<div style="padding:20px">' +
+    '<div style="font-size:42px">✨</div>' +
+    '<h2 style="margin-top:12px">Your creation is ready for AI processing</h2>' +
+    '<p style="color:#aaa;line-height:1.7;margin-top:10px">' +
+    'Prompt: ' + escapeHTML(prompt) +
+    '</p>' +
+    '<p style="color:#a78bfa;margin-top:12px">' +
+    'Style: ' +
+    document.getElementById('style').value +
+    ' · ' +
+    document.getElementById('ratio').value +
+    '</p>' +
+    '<p style="font-size:12px;color:#858ba0;margin-top:12px">' +
+    'Demo only — no actual video has been generated.' +
+    '</p>' +
+    '</div>';
+});
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, function(c) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c];
+  });
+}
+
+</script>
+
+</body>
+</html>
+
