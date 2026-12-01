@@ -1,351 +1,376 @@
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My AI Studio</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #090b14;
-  color: white;
-  min-height: 100vh;
-}
-
-header {
-  padding: 20px;
-  border-bottom: 1px solid #25283a;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #a78bfa;
-}
-
-.tag {
-  font-size: 11px;
-  background: #24203d;
-  padding: 7px 10px;
-  border-radius: 20px;
-  color: #c4b5fd;
-}
-
-main {
-  max-width: 950px;
-  margin: auto;
-  padding: 28px 18px;
-}
-
-h1 {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.sub {
-  color: #9ca3af;
-  line-height: 1.5;
-  margin-bottom: 28px;
-}
-
-.panel {
-  background: #121624;
-  border: 1px solid #292e43;
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 20px;
-}
-
-h2 {
-  font-size: 17px;
-  margin-bottom: 15px;
-}
-
-textarea {
-  width: 100%;
-  height: 125px;
-  background: #090d19;
-  border: 1px solid #343950;
-  border-radius: 10px;
-  color: white;
-  padding: 15px;
-  font-size: 15px;
-  resize: vertical;
-  outline: none;
-}
-
-textarea:focus {
-  border-color: #a78bfa;
-}
-
-.row {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 17px;
-}
-
-.field {
-  flex: 1;
-  min-width: 130px;
-}
-
-label {
-  display: block;
-  color: #b7bdcc;
-  font-size: 13px;
-  margin-bottom: 9px;
-}
-
-select {
-  width: 100%;
-  padding: 12px;
-  background: #090d19;
-  color: white;
-  border: 1px solid #343950;
-  border-radius: 9px;
-}
-
-.upload {
-  border: 1px dashed #68618e;
-  padding: 23px;
-  text-align: center;
-  border-radius: 10px;
-  color: #bdb5e9;
-  cursor: pointer;
-  margin-top: 10px;
-}
-
-.upload input {
-  display: none;
-}
-
-button {
-  border: 0;
-  cursor: pointer;
-  border-radius: 10px;
-  padding: 14px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.generate {
-  width: 100%;
-  margin-top: 22px;
-  background: linear-gradient(100deg,#7c3aed,#4f46e5);
-  color: white;
-  font-size: 16px;
-}
-
-#status {
-  color: #c4b5fd;
-  text-align: center;
-  margin-top: 16px;
-  line-height: 1.5;
-}
-
-.preview {
-  min-height: 190px;
-  background: #090d19;
-  border: 1px dashed #343950;
-  border-radius: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: #858ba0;
-  padding: 15px;
-  overflow: hidden;
-}
-
-.preview img,
-.preview video {
-  max-width: 100%;
-  max-height: 350px;
-  border-radius: 9px;
-}
-
-footer {
-  text-align: center;
-  color: #747b8d;
-  padding: 30px;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#090b14;color:white;font-family:Arial,sans-serif}
+header{padding:19px;background:#111525;border-bottom:1px solid #292e43;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#b49aff}
+.tag{font-size:10px;color:#c4b5fd}
+main{max-width:900px;margin:auto;padding:20px}
+h1{font-size:29px}
+.muted{color:#9ca3af;line-height:1.5}
+.panel{background:#131827;border:1px solid #30364d;border-radius:15px;padding:17px;margin:17px 0}
+h2{font-size:17px}
+label{display:block;font-size:13px;color:#c4c9d7;margin:14px 0 7px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #3b425b;border-radius:9px;background:#090e1b;color:white;font-size:14px}
+textarea{height:85px;resize:vertical}
+button{padding:14px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(100deg,#7c3aed,#4f46e5);color:white;width:100%;margin-top:17px}
+.secondary{background:#292442;color:white;width:100%;margin-top:10px}
+.preview{background:#080b14;border:1px dashed #464d66;border-radius:12px;overflow:hidden;text-align:center}
+canvas{width:100%;max-height:650px;display:block;background:#080b14;object-fit:contain}
+#message{color:#c4b5fd;text-align:center;font-size:13px;line-height:1.5}
+small{color:#9299aa}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+button:disabled{opacity:.5}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">✦ My AI Studio</div>
-  <div class="tag">AI CREATION STUDIO</div>
+<div class="logo">✦ My AI Studio</div>
+<div class="tag">CREATIVE VIDEO STUDIO</div>
 </header>
 
 <main>
-
-<h1>Create something amazing.</h1>
-
-<p class="sub">
-Turn your imagination into videos with AI.
-Your creative studio starts here.
-</p>
+<h1>Create your own videos.</h1>
+<p class="muted">Turn your pictures and ideas into animated videos.</p>
 
 <section class="panel">
+<h2>01 · Video idea</h2>
 
-<h2>✦ Describe your video</h2>
+<label>Video title</label>
+<input id="title" placeholder="My beautiful creation">
 
-<textarea id="prompt"
-placeholder="Example: A beautiful ancient Indian temple at sunrise, golden sunlight, cinematic camera movement..."></textarea>
+<label>Video description</label>
+<textarea id="description" placeholder="Describe your video or story..."></textarea>
 
-<div class="row">
+<label>Upload your picture</label>
+<input type="file" id="photo" accept="image/*">
 
-<div class="field">
 <label>Video format</label>
-<select id="ratio">
-<option value="9:16">Portrait (9:16)</option>
-<option value="16:9">Landscape (16:9)</option>
-<option value="1:1">Square (1:1)</option>
+<select id="format">
+<option value="portrait">Portrait 9:16 · YouTube Shorts</option>
+<option value="landscape">Landscape 16:9 · YouTube</option>
+<option value="square">Square 1:1</option>
 </select>
-</div>
 
-<div class="field">
-<label>Visual style</label>
-<select id="style">
-<option>Cinematic</option>
-<option>Realistic</option>
-<option>Anime</option>
-<option>Fantasy</option>
-<option>3D Animation</option>
-<option>Documentary</option>
+<label>Animation style</label>
+<select id="motion">
+<option value="zoom">Cinematic Zoom</option>
+<option value="pan">Slow Pan</option>
+<option value="fade">Fade In</option>
+<option value="none">Static Image</option>
 </select>
-</div>
 
-<div class="field">
-<label>Duration</label>
+<label>Video duration</label>
 <select id="duration">
-<option>5 seconds</option>
-<option>10 seconds</option>
-<option>15 seconds</option>
+<option value="5">5 seconds</option>
+<option value="10">10 seconds</option>
+<option value="15">15 seconds</option>
 </select>
-</div>
 
-</div>
+<label>Text appearance</label>
+<select id="textstyle">
+<option value="cinematic">Cinematic</option>
+<option value="minimal">Minimal</option>
+<option value="bold">Bold</option>
+</select>
 
-<h2 style="margin-top:24px">
-📷 Upload an image (optional)
-</h2>
-
-<label class="upload">
-Tap here to choose an image
-<input type="file" id="image" accept="image/*">
-</label>
-
-<p id="filename"
-style="font-size:12px;color:#aaa;margin-top:10px">
-</p>
-
-<button class="generate" id="generate">
-✦ Generate Video
-</button>
-
-<p id="status"></p>
-
+<button class="primary" id="previewBtn">Preview video</button>
 </section>
 
 <section class="panel">
-
-<h2>Your video workspace</h2>
-
-<div class="preview" id="preview">
-<div>
-<div style="font-size:38px">🎬</div>
-<p>Your generated video will appear here.</p>
-<p style="font-size:12px;margin-top:8px">
-Start by writing a prompt above.
-</p>
+<h2>02 · Video preview</h2>
+<div class="preview">
+<canvas id="canvas" width="360" height="640"></canvas>
 </div>
-</div>
+<p id="message">Upload a picture to begin.</p>
+<button class="secondary" id="generate">Create and download video</button>
+</section>
 
+<section class="panel">
+<h2>03 · Story ideas</h2>
+<p class="muted">Choose an idea to start your next video.</p>
+
+<button class="secondary" onclick="idea('An ancient temple at sunrise, golden light and peaceful atmosphere.')">Ancient temple</button>
+
+<button class="secondary" onclick="idea('A magical forest with glowing stars and beautiful flowers.')">Fantasy forest</button>
+
+<button class="secondary" onclick="idea('A cinematic journey through the mountains at sunset.')">Mountain journey</button>
+
+<button class="secondary" onclick="idea('A beautiful spiritual journey through ancient India.')">Ancient India</button>
 </section>
 
 </main>
 
-<footer>
-My AI Studio · Your imagination, powered by AI.
-</footer>
+<footer>My AI Studio · Create. Imagine. Inspire.</footer>
 
 <script>
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+const photo=document.getElementById('photo');
+const message=document.getElementById('message');
+const button=document.getElementById('generate');
 
-const promptBox = document.getElementById('prompt');
-const imageInput = document.getElementById('image');
-const status = document.getElementById('status');
-const preview = document.getElementById('preview');
+let img=new Image();
+let ready=false;
+let recording=false;
+let imageURL=null;
+let animationId=null;
 
-imageInput.addEventListener('change', () => {
-  const file = imageInput.files[0];
-
-  document.getElementById('filename').textContent =
-    file ? file.name : '';
-});
-
-document.getElementById('generate').addEventListener('click', () => {
-
-  const prompt = promptBox.value.trim();
-
-  if (!prompt) {
-    status.textContent =
-      'Please describe the video you want to create.';
-    promptBox.focus();
-    return;
-  }
-
-  status.textContent =
-    'Your prompt is ready! This is demonstration mode. Connect an AI video API to generate real videos.';
-
-  preview.innerHTML =
-    '<div style="padding:20px">' +
-    '<div style="font-size:42px">✨</div>' +
-    '<h2 style="margin-top:12px">Your creation is ready for AI processing</h2>' +
-    '<p style="color:#aaa;line-height:1.7;margin-top:10px">' +
-    'Prompt: ' + escapeHTML(prompt) +
-    '</p>' +
-    '<p style="color:#a78bfa;margin-top:12px">' +
-    'Style: ' +
-    document.getElementById('style').value +
-    ' · ' +
-    document.getElementById('ratio').value +
-    '</p>' +
-    '<p style="font-size:12px;color:#858ba0;margin-top:12px">' +
-    'Demo only — no actual video has been generated.' +
-    '</p>' +
-    '</div>';
-});
-
-function escapeHTML(text) {
-  return text.replace(/[&<>"']/g, function(c) {
-    return {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[c];
-  });
+function idea(text){
+ document.getElementById('description').value=text;
+ document.getElementById('title').value=text.split(' ').slice(0,4).join(' ');
 }
 
+photo.addEventListener('change',()=>{
+ const file=photo.files[0];
+ if(!file)return;
+
+ if(file.size>12*1024*1024){
+  message.textContent='Please select an image smaller than 12 MB.';
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+
+ img.onload=()=>{
+  if(imageURL)URL.revokeObjectURL(imageURL);
+  imageURL=url;
+  ready=true;
+  draw(0);
+  message.textContent='Image uploaded successfully!';
+ };
+
+ img.onerror=()=>{
+  URL.revokeObjectURL(url);
+  message.textContent='Could not load this image. Try another.';
+ };
+
+ img.src=url;
+});
+
+function setup(){
+ const f=document.getElementById('format').value;
+
+ if(f==='landscape'){
+  canvas.width=640;
+  canvas.height=360;
+ }else if(f==='square'){
+  canvas.width=480;
+  canvas.height=480;
+ }else{
+  canvas.width=360;
+  canvas.height=640;
+ }
+}
+
+function wrap(text,x,y,max,line){
+ const words=text.split(' ');
+ let current='';
+ let yy=y;
+
+ for(const word of words){
+  const test=current+word+' ';
+
+  if(ctx.measureText(test).width>max&&current){
+   ctx.fillText(current.trim(),x,yy);
+   current=word+' ';
+   yy+=line;
+  }else{
+   current=test;
+  }
+ }
+
+ if(current)ctx.fillText(current.trim(),x,yy);
+}
+
+function draw(t){
+ const w=canvas.width;
+ const h=canvas.height;
+
+ ctx.fillStyle='#080b14';
+ ctx.fillRect(0,0,w,h);
+
+ if(ready){
+  const scale=Math.max(w/img.width,h/img.height);
+  const motion=document.getElementById('motion').value;
+
+  let zoom=1;
+  let x=0;
+
+  if(motion==='zoom')zoom=1+0.12*t;
+  if(motion==='pan')x=-w*0.07*t;
+
+  if(motion==='fade'){
+   ctx.globalAlpha=Math.min(1,t*3+0.1);
+  }
+
+  const sw=w/scale;
+  const sh=h/scale;
+  const dw=sw/zoom;
+  const dh=sh/zoom;
+
+  const sx=(img.width-dw)/2-x/scale;
+  const sy=(img.height-dh)/2;
+
+  ctx.drawImage(img,sx,sy,dw,dh,0,0,w,h);
+  ctx.globalAlpha=1;
+ }
+
+ const title=document.getElementById('title').value;
+ const description=document.getElementById('description').value;
+ const style=document.getElementById('textstyle').value;
+
+ const grad=ctx.createLinearGradient(0,h*.6,0,h);
+ grad.addColorStop(0,'transparent');
+ grad.addColorStop(1,'rgba(0,0,0,.85)');
+
+ ctx.fillStyle=grad;
+ ctx.fillRect(0,h*.55,w,h*.45);
+
+ ctx.textAlign='center';
+ ctx.fillStyle='white';
+
+ if(title){
+  ctx.font=style==='bold'?'bold 30px Arial':'bold 24px Arial';
+  wrap(title,w/2,h*.78,w-35,32);
+ }
+
+ if(description){
+  ctx.font='15px Arial';
+  ctx.fillStyle='#eeeeee';
+  wrap(description,w/2,h*.88,w-40,22);
+ }
+}
+
+document.getElementById('previewBtn').onclick=()=>{
+ if(!ready){
+  message.textContent='Please upload an image first.';
+  return;
+ }
+
+ draw(0);
+ message.textContent='Your video preview is ready.';
+};
+
+document.getElementById('generate').onclick=()=>{
+ if(recording)return;
+
+ if(!ready){
+  message.textContent='Please upload an image first.';
+  return;
+ }
+
+ if(!canvas.captureStream||!window.MediaRecorder){
+  message.textContent='Video recording is not supported. Try Chrome.';
+  return;
+ }
+
+ const duration=Number(document.getElementById('duration').value);
+
+ let mime='video/webm;codecs=vp9';
+
+ if(!MediaRecorder.isTypeSupported(mime)){
+  mime='video/webm';
+ }
+
+ if(!MediaRecorder.isTypeSupported(mime)){
+  message.textContent='Video recording format is not supported.';
+  return;
+ }
+
+ recording=true;
+ button.disabled=true;
+ button.textContent='Creating video...';
+ message.textContent='Creating your animated video. Please wait...';
+
+ try{
+  setup();
+
+  const stream=canvas.captureStream(24);
+  const recorder=new MediaRecorder(stream,{mimeType:mime});
+  const chunks=[];
+
+  recorder.ondataavailable=e=>{
+   if(e.data.size>0)chunks.push(e.data);
+  };
+
+  recorder.onerror=()=>{
+   recording=false;
+   button.disabled=false;
+   button.textContent='Create and download video';
+   stream.getTracks().forEach(t=>t.stop());
+   message.textContent='Recording failed. Please try again.';
+  };
+
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:'video/webm'});
+   const url=URL.createObjectURL(blob);
+
+   const a=document.createElement('a');
+   a.href=url;
+   a.download='my-ai-studio-video.webm';
+   document.body.appendChild(a);
+   a.click();
+   a.remove();
+
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+
+   stream.getTracks().forEach(t=>t.stop());
+
+   recording=false;
+   button.disabled=false;
+   button.textContent='Create and download video';
+   message.textContent='Your video is ready! Check your Downloads folder.';
+  };
+
+  const start=performance.now();
+
+  recorder.start();
+
+  function frame(now){
+   if(!recording)return;
+
+   const t=Math.min((now-start)/(duration*1000),1);
+   draw(t);
+
+   if(t<1){
+    animationId=requestAnimationFrame(frame);
+   }else{
+    cancelAnimationFrame(animationId);
+    recorder.stop();
+   }
+  }
+
+  animationId=requestAnimationFrame(frame);
+
+ }catch(error){
+  recording=false;
+  button.disabled=false;
+  button.textContent='Create and download video';
+  message.textContent='Something went wrong. Try again in Chrome.';
+ }
+};
+
+document.getElementById('format').addEventListener('change',()=>{
+ if(ready)draw(0);
+});
+
+document.getElementById('motion').addEventListener('change',()=>{
+ if(ready)draw(0);
+});
 </script>
 
 </body>
 </html>
+
 
