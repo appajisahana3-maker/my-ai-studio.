@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +7,8 @@
 <title>My AI Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b14;color:white;font-family:Arial,sans-serif}
-header{padding:18px;background:#111525;border-bottom:1px solid #292e43;display:flex;justify-content:space-between;align-items:center;gap:10px}
+body{margin:0;background:#090b14;color:white;font-family:Arial}
+header{padding:18px;background:#111525;display:flex;justify-content:space-between;gap:10px}
 .logo{font-size:22px;font-weight:bold;color:#b49aff}
 .tag{font-size:10px;color:#c4b5fd}
 main{max-width:900px;margin:auto;padding:18px}
@@ -18,29 +18,28 @@ h2{font-size:17px}
 .panel{background:#131827;border:1px solid #30364d;border-radius:15px;padding:17px;margin:17px 0}
 label{display:block;font-size:13px;color:#c4c9d7;margin:14px 0 7px}
 input,textarea,select{width:100%;padding:13px;border:1px solid #3b425b;border-radius:9px;background:#090e1b;color:white;font-size:14px}
-textarea{height:80px;resize:vertical}
+textarea{height:85px}
 button{padding:13px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
 .primary{background:linear-gradient(100deg,#7c3aed,#4f46e5);color:white;width:100%;margin-top:15px}
 .secondary{background:#292442;color:white;width:100%;margin-top:10px}
 button:disabled{opacity:.5}
-.preview{background:#080b14;border:1px dashed #464d66;border-radius:12px;overflow:hidden;text-align:center}
-canvas{width:100%;max-height:650px;display:block;background:#080b14}
-#message{color:#c4b5fd;text-align:center;font-size:13px;line-height:1.5}
+.preview{background:#080b14;border:1px dashed #464d66;border-radius:12px;overflow:hidden}
+canvas{width:100%;max-height:650px;display:block}
+#message,#voiceMessage{color:#c4b5fd;text-align:center;font-size:13px;line-height:1.5}
 .scene-list{font-size:13px;color:#d1d5db;line-height:1.8}
-.scene-list li{margin:4px 0}
 footer{text-align:center;padding:25px;color:#777;font-size:12px}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">✦ My AI Studio</div>
- <div class="tag">VIDEO CREATOR PRO</div>
+<div class="logo">✦ My AI Studio</div>
+<div class="tag">VIDEO CREATOR PRO</div>
 </header>
 
 <main>
 <h1>Create amazing videos.</h1>
-<p class="muted">Combine pictures, captions, transitions and audio into your own videos.</p>
+<p class="muted">Create videos using pictures, captions, transitions and audio.</p>
 
 <section class="panel">
 <h2>01 · Project details</h2>
@@ -53,77 +52,106 @@ footer{text-align:center;padding:25px;color:#777;font-size:12px}
 
 <label>Upload multiple pictures</label>
 <input type="file" id="photos" accept="image/*" multiple>
-<p class="muted">Select several pictures to create multiple scenes. Choose them in the order you want them to appear.</p>
-<div id="sceneList" class="scene-list">No pictures selected.</div>
+<p class="muted">Select pictures in the order you want them to appear.</p>
+<div id="sceneList">No pictures selected.</div>
 
-<label>Upload narration or background audio (optional)</label>
+<label>Upload narration or background audio (MP3)</label>
 <input type="file" id="audioFile" accept="audio/*">
 
 <label>Video format</label>
 <select id="format">
- <option value="portrait">Portrait 9:16 · YouTube Shorts</option>
- <option value="landscape">Landscape 16:9 · YouTube</option>
- <option value="square">Square 1:1</option>
+<option value="portrait">Portrait 9:16 · YouTube Shorts</option>
+<option value="landscape">Landscape 16:9 · YouTube</option>
+<option value="square">Square 1:1</option>
 </select>
 
 <label>Image fitting</label>
 <select id="fit">
- <option value="cover">Fill screen</option>
- <option value="contain">Show complete picture</option>
+<option value="cover">Fill screen</option>
+<option value="contain">Show complete picture</option>
 </select>
 
 <label>Animation</label>
 <select id="motion">
- <option value="zoom">Cinematic zoom</option>
- <option value="pan">Slow pan</option>
- <option value="fade">Fade in</option>
- <option value="none">Static image</option>
+<option value="zoom">Cinematic zoom</option>
+<option value="pan">Slow pan</option>
+<option value="fade">Fade in</option>
+<option value="none">Static image</option>
 </select>
 
-<label>Transition between scenes</label>
+<label>Transition</label>
 <select id="transition">
- <option value="fade">Crossfade</option>
- <option value="cut">Direct cut</option>
+<option value="fade">Crossfade</option>
+<option value="cut">Direct cut</option>
 </select>
 
 <label>Seconds per picture</label>
 <select id="sceneDuration">
- <option value="3">3 seconds</option>
- <option value="5" selected>5 seconds</option>
- <option value="8">8 seconds</option>
- <option value="10">10 seconds</option>
+<option value="3">3 seconds</option>
+<option value="5" selected>5 seconds</option>
+<option value="8">8 seconds</option>
+<option value="10">10 seconds</option>
 </select>
 
 <label>Text appearance</label>
 <select id="textstyle">
- <option value="cinematic">Cinematic</option>
- <option value="minimal">Minimal</option>
- <option value="bold">Bold</option>
+<option value="cinematic">Cinematic</option>
+<option value="minimal">Minimal</option>
+<option value="bold">Bold</option>
 </select>
-
-<button class="primary" id="previewBtn">Play video preview</button>
-<button class="secondary" id="stopPreview">Stop preview</button>
 </section>
 
 <section class="panel">
-<h2>02 · Video preview</h2>
+<h2>02 · Voice preview</h2>
+<p class="muted">Type your script and preview it with voices available on your phone.</p>
+
+<label>Your narration script</label>
+<textarea id="voiceScript" placeholder="Type your narration here..."></textarea>
+
+<label>Voice style</label>
+<select id="voiceStyle">
+<option value="female">Female-style · Higher pitch</option>
+<option value="male">Male-style · Lower pitch</option>
+<option value="normal">Normal pitch</option>
+</select>
+
+<label>Available phone voices</label>
+<select id="voiceSelect">
+<option value="">Loading voices...</option>
+</select>
+
+<label>Speaking speed</label>
+<select id="voiceSpeed">
+<option value="0.8">Slow</option>
+<option value="1" selected>Normal</option>
+<option value="1.15">Fast</option>
+</select>
+
+<button class="primary" id="speakBtn">Preview narration</button>
+<button class="secondary" id="stopVoiceBtn">Stop voice</button>
+<p id="voiceMessage">Available phone voices will appear here.</p>
+<p class="muted">Voice preview uses your phone's built-in speech feature. Pitch does not guarantee a particular voice gender. To include narration in the exported video, upload an MP3 above.</p>
+</section>
+
+<section class="panel">
+<h2>03 · Video preview</h2>
 <div class="preview">
- <canvas id="canvas" width="360" height="640"></canvas>
+<canvas id="canvas" width="360" height="640"></canvas>
 </div>
-<p id="message">Upload your pictures to begin.</p>
+<p id="message">Upload pictures to begin.</p>
+<button class="primary" id="previewBtn">Play video preview</button>
+<button class="secondary" id="stopPreview">Stop preview</button>
 <button class="primary" id="generate">Create and download video</button>
 </section>
 
 <section class="panel">
-<h2>03 · Story ideas</h2>
-<p class="muted">Choose an idea to fill in your video details.</p>
-
+<h2>04 · Story ideas</h2>
+<p class="muted">Choose an idea.</p>
 <button class="secondary" onclick="idea('An ancient temple at sunrise, golden light and peaceful atmosphere.','The beauty of ancient India')">Ancient temple</button>
 <button class="secondary" onclick="idea('A magical forest with glowing stars and beautiful flowers.','A magical forest')">Fantasy forest</button>
 <button class="secondary" onclick="idea('A cinematic journey through the mountains at sunset.','Journey through mountains')">Mountain journey</button>
 <button class="secondary" onclick="idea('A beautiful spiritual journey through ancient India.','Ancient India')">Ancient India</button>
 </section>
-
 </main>
 
 <footer>My AI Studio · Create. Imagine. Inspire.</footer>
@@ -142,12 +170,12 @@ let audioElement=null;
 let previewing=false;
 let recording=false;
 let animationId=null;
-let previewStart=0;
 let recorder=null;
 
 function idea(text,title){
  document.getElementById('description').value=text;
  document.getElementById('title').value=title;
+ draw(0);
 }
 
 photoInput.addEventListener('change',async()=>{
@@ -155,18 +183,9 @@ photoInput.addEventListener('change',async()=>{
  scenes.forEach(s=>URL.revokeObjectURL(s.url));
  scenes=[];
 
- const files=Array.from(photoInput.files || []);
- if(!files.length){
-  updateSceneList();
-  return;
- }
-
- for(const file of files){
+ for(const file of Array.from(photoInput.files||[])){
   if(!file.type.startsWith('image/'))continue;
-  if(file.size>12*1024*1024){
-   message.textContent='One image was skipped because it is larger than 12 MB.';
-   continue;
-  }
+  if(file.size>12*1024*1024)continue;
 
   const url=URL.createObjectURL(file);
   const image=new Image();
@@ -178,35 +197,22 @@ photoInput.addEventListener('change',async()=>{
     image.src=url;
    });
    scenes.push({image,url,name:file.name});
-  }catch(error){
-   URL.revokeObjectURL(url);
-  }
+  }catch(e){URL.revokeObjectURL(url);}
  }
 
- updateSceneList();
+ const list=document.getElementById('sceneList');
+ list.innerHTML=scenes.length
+ ?'<strong>Scenes:</strong><ol>'+scenes.map(s=>'<li>'+escapeHTML(s.name)+'</li>').join('')+'</ol>'
+ :'No pictures selected.';
+
  setupCanvas();
  draw(0);
- message.textContent=scenes.length
-  ? scenes.length+' scene(s) loaded successfully.'
-  : 'No usable pictures were loaded.';
+ message.textContent=scenes.length+' scene(s) loaded.';
 });
-
-function updateSceneList(){
- const list=document.getElementById('sceneList');
- if(!scenes.length){
-  list.textContent='No pictures selected.';
-  return;
- }
-
- list.innerHTML='<strong>Scenes:</strong><ol>'+
- scenes.map(s=>'<li>'+escapeHTML(s.name)+'</li>').join('')+
- '</ol>';
-}
 
 function escapeHTML(text){
  return text.replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
@@ -222,52 +228,33 @@ audioInput.addEventListener('change',()=>{
  audioElement=new Audio(audioURL);
  audioElement.loop=true;
  audioElement.preload='auto';
- message.textContent='Audio selected. It will be included if your browser supports audio recording.';
+ message.textContent='Audio selected.';
 });
 
 function setupCanvas(){
- const format=document.getElementById('format').value;
-
- if(format==='landscape'){
-  canvas.width=1280;
-  canvas.height=720;
- }else if(format==='square'){
-  canvas.width=720;
-  canvas.height=720;
- }else{
-  canvas.width=720;
-  canvas.height=1280;
- }
+ const f=document.getElementById('format').value;
+ if(f==='landscape'){canvas.width=1280;canvas.height=720;}
+ else if(f==='square'){canvas.width=720;canvas.height=720;}
+ else{canvas.width=720;canvas.height=1280;}
 }
 
 function drawImage(image,t,alpha=1){
- const w=canvas.width;
- const h=canvas.height;
+ const w=canvas.width,h=canvas.height;
  const fit=document.getElementById('fit').value;
  const motion=document.getElementById('motion').value;
 
- let scale;
- if(fit==='contain'){
-  scale=Math.min(w/image.width,h/image.height);
- }else{
-  scale=Math.max(w/image.width,h/image.height);
- }
+ let scale=fit==='contain'
+ ?Math.min(w/image.width,h/image.height)
+ :Math.max(w/image.width,h/image.height);
 
  let dw=image.width*scale;
  let dh=image.height*scale;
-
- let zoom=1;
- if(motion==='zoom')zoom=1+0.10*t;
-
- dw*=zoom;
- dh*=zoom;
+ let zoom=motion==='zoom'?1+.10*t:1;
+ dw*=zoom;dh*=zoom;
 
  let x=(w-dw)/2;
  let y=(h-dh)/2;
-
- if(motion==='pan'){
-  x-=w*0.06*t;
- }
+ if(motion==='pan')x-=w*.06*t;
 
  ctx.save();
  ctx.globalAlpha=alpha;
@@ -275,11 +262,24 @@ function drawImage(image,t,alpha=1){
  ctx.restore();
 }
 
+function drawWrapped(text,x,y,maxWidth,lineHeight){
+ let line='',currentY=y;
+ for(const word of text.split(/\s+/)){
+  const test=line?line+' '+word:word;
+  if(ctx.measureText(test).width>maxWidth&&line){
+   ctx.fillText(line,x,currentY);
+   currentY+=lineHeight;
+   line=word;
+  }else line=test;
+ }
+ if(line)ctx.fillText(line,x,currentY);
+ return currentY+lineHeight;
+}
+
 function drawText(){
- const w=canvas.width;
- const h=canvas.height;
+ const w=canvas.width,h=canvas.height;
  const title=document.getElementById('title').value.trim();
- const description=document.getElementById('description').value.trim();
+ const desc=document.getElementById('description').value.trim();
  const style=document.getElementById('textstyle').value;
 
  const grad=ctx.createLinearGradient(0,h*.62,0,h);
@@ -294,51 +294,21 @@ function drawText(){
  ctx.shadowColor='black';
  ctx.shadowBlur=8;
 
- const titleSize=style==='bold'?52:style==='minimal'?38:44;
- const titleLine=titleSize*1.2;
- const left=w*.08;
- const maxWidth=w*.84;
-
- ctx.font='bold '+titleSize+'px Arial';
+ const size=style==='bold'?52:style==='minimal'?38:44;
  let y=h*.73;
+ ctx.font='bold '+size+'px Arial';
+ if(title)y=drawWrapped(title,w/2,y,w*.84,size*1.2);
 
- if(title){
-  y=drawWrapped(title,w/2,y,maxWidth,titleLine);
- }
-
- if(description){
+ if(desc){
   ctx.font='30px Arial';
-  ctx.fillStyle='#eeeeee';
-  drawWrapped(description,w/2,y+18,maxWidth,40);
+  ctx.fillStyle='#eee';
+  drawWrapped(desc,w/2,y+18,w*.84,40);
  }
-
  ctx.shadowBlur=0;
 }
 
-function drawWrapped(text,x,y,maxWidth,lineHeight){
- const words=text.split(/\s+/);
- let line='';
- let currentY=y;
-
- for(const word of words){
-  const test=line?line+' '+word:word;
-
-  if(ctx.measureText(test).width>maxWidth && line){
-   ctx.fillText(line,x,currentY);
-   currentY+=lineHeight;
-   line=word;
-  }else{
-   line=test;
-  }
- }
-
- if(line)ctx.fillText(line,x,currentY);
- return currentY+lineHeight;
-}
-
 function draw(time){
- const w=canvas.width;
- const h=canvas.height;
+ const w=canvas.width,h=canvas.height;
  ctx.clearRect(0,0,w,h);
  ctx.fillStyle='#080b14';
  ctx.fillRect(0,0,w,h);
@@ -357,13 +327,10 @@ function draw(time){
  const index=Math.min(Math.floor(t/duration),scenes.length-1);
  const local=(t-index*duration)/duration;
 
- drawImage(scenes[index].image,local,1);
+ drawImage(scenes[index].image,local);
 
- const transition=document.getElementById('transition').value;
- const fadeTime=.8;
-
- if(transition==='fade'&&index<scenes.length-1&&local>1-fadeTime/duration){
-  const amount=(local-(1-fadeTime/duration))/(fadeTime/duration);
+ if(document.getElementById('transition').value==='fade'&&index<scenes.length-1&&local>1-.8/duration){
+  const amount=(local-(1-.8/duration))/(.8/duration);
   drawImage(scenes[index+1].image,0,Math.min(1,amount));
  }
 
@@ -371,7 +338,6 @@ function draw(time){
   ctx.fillStyle='rgba(0,0,0,'+(1-local/.25)+')';
   ctx.fillRect(0,0,w,h);
  }
-
  drawText();
 }
 
@@ -389,24 +355,19 @@ function stopPreview(){
 function previewFrame(now){
  if(!previewing)return;
  const elapsed=(now-previewStart)/1000;
- const total=totalDuration();
-
- if(elapsed>=total){
+ if(elapsed>=totalDuration()){
   stopPreview();
   message.textContent='Preview finished.';
   return;
  }
-
  draw(elapsed);
  animationId=requestAnimationFrame(previewFrame);
 }
 
-document.getElementById('previewBtn').onclick=()=>{
- if(!scenes.length){
-  message.textContent='Please upload at least one picture.';
-  return;
- }
+let previewStart=0;
 
+document.getElementById('previewBtn').onclick=()=>{
+ if(!scenes.length){message.textContent='Upload pictures first.';return;}
  stopPreview();
  setupCanvas();
  previewing=true;
@@ -420,10 +381,9 @@ document.getElementById('stopPreview').onclick=()=>{
  message.textContent='Preview stopped.';
 };
 
-document.getElementById('format').addEventListener('change',()=>{
- setupCanvas();
- draw(0);
-});
+document.getElementById('format').onchange=()=>{
+ setupCanvas();draw(0);
+};
 
 ['fit','motion','transition','sceneDuration','textstyle','title','description'].forEach(id=>{
  document.getElementById(id).addEventListener('change',()=>{
@@ -431,16 +391,87 @@ document.getElementById('format').addEventListener('change',()=>{
  });
 });
 
-document.getElementById('generate').onclick=async()=>{
- if(recording)return;
+/* VOICE PREVIEW */
 
- if(!scenes.length){
-  message.textContent='Please upload at least one picture.';
+const voiceSelect=document.getElementById('voiceSelect');
+const voiceMessage=document.getElementById('voiceMessage');
+
+function loadVoices(){
+ if(!('speechSynthesis' in window)){
+  voiceSelect.innerHTML='<option>Not supported in this browser</option>';
+  voiceMessage.textContent='Try Chrome.';
   return;
  }
 
+ const voices=speechSynthesis.getVoices();
+ voiceSelect.innerHTML='';
+
+ if(!voices.length){
+  voiceSelect.innerHTML='<option value="">No voices available yet</option>';
+  return;
+ }
+
+ voices.forEach((v,i)=>{
+  const option=document.createElement('option');
+  option.value=i;
+  option.textContent=v.name+' ('+v.lang+')';
+  voiceSelect.appendChild(option);
+ });
+ voiceMessage.textContent=voices.length+' phone voice(s) available.';
+}
+
+if('speechSynthesis' in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+document.getElementById('speakBtn').onclick=()=>{
+ if(!('speechSynthesis' in window)){
+  voiceMessage.textContent='Speech is not supported. Try Chrome.';
+  return;
+ }
+
+ const text=document.getElementById('voiceScript').value.trim();
+ if(!text){
+  voiceMessage.textContent='Type your narration first.';
+  return;
+ }
+
+ const voices=speechSynthesis.getVoices();
+ if(!voices.length){
+  voiceMessage.textContent='No phone voices available.';
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const speech=new SpeechSynthesisUtterance(text);
+ const selected=Number(voiceSelect.value);
+ if(voices[selected])speech.voice=voices[selected];
+
+ const style=document.getElementById('voiceStyle').value;
+ speech.pitch=style==='male'?.8:style==='female'?1.2:1;
+ speech.rate=Number(document.getElementById('voiceSpeed').value);
+
+ speech.onstart=()=>voiceMessage.textContent='Playing voice...';
+ speech.onend=()=>voiceMessage.textContent='Voice preview finished.';
+ speech.onerror=()=>voiceMessage.textContent='Could not play. Try another voice.';
+ speechSynthesis.speak(speech);
+};
+
+document.getElementById('stopVoiceBtn').onclick=()=>{
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ voiceMessage.textContent='Voice stopped.';
+};
+
+/* VIDEO EXPORT */
+
+generateBtn.onclick=async()=>{
+ if(recording)return;
+ if(!scenes.length){message.textContent='Upload pictures first.';return;}
+
  if(!canvas.captureStream||!window.MediaRecorder){
-  message.textContent='Recording is not supported in this browser. Try an updated Chrome browser.';
+  message.textContent='Recording is not supported. Try Chrome.';
   return;
  }
 
@@ -448,32 +479,40 @@ document.getElementById('generate').onclick=async()=>{
  setupCanvas();
 
  let mime='video/webm;codecs=vp8';
+ if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
  if(!MediaRecorder.isTypeSupported(mime)){
-  mime='video/webm';
- }
- if(!MediaRecorder.isTypeSupported(mime)){
-  message.textContent='This browser does not support WebM recording.';
+  message.textContent='WebM recording is not supported.';
   return;
  }
 
  recording=true;
  generateBtn.disabled=true;
  generateBtn.textContent='Creating video...';
- message.textContent='Creating your video. Keep this page open...';
+ message.textContent='Creating video. Keep this page open.';
 
  let stream=null;
  let audioStarted=false;
 
+ function finish(){
+  recording=false;
+  generateBtn.disabled=false;
+  generateBtn.textContent='Create and download video';
+  if(audioElement&&audioStarted){
+   audioElement.pause();
+   audioElement.currentTime=0;
+  }
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+ }
+
  try{
-  const fps=30;
-  stream=canvas.captureStream(fps);
+  stream=canvas.captureStream(30);
 
   if(audioElement){
    const capture=audioElement.captureStream||audioElement.mozCaptureStream;
    if(capture){
     audioElement.currentTime=0;
     const audioStream=capture.call(audioElement);
-    audioStream.getAudioTracks().forEach(track=>stream.addTrack(track));
+    audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
     try{
      await audioElement.play();
      audioStarted=true;
@@ -489,8 +528,8 @@ document.getElementById('generate').onclick=async()=>{
   };
 
   recorder.onerror=()=>{
-   finishRecording();
-   message.textContent='Recording failed. Please try again.';
+   finish();
+   message.textContent='Recording failed. Try again.';
   };
 
   recorder.onstop=()=>{
@@ -502,11 +541,9 @@ document.getElementById('generate').onclick=async()=>{
    document.body.appendChild(a);
    a.click();
    a.remove();
-
    setTimeout(()=>URL.revokeObjectURL(url),60000);
-   finishRecording();
-
-   message.textContent='Your video is ready! Check your Downloads folder.';
+   finish();
+   message.textContent='Video ready! Check Downloads.';
   };
 
   const start=performance.now();
@@ -514,10 +551,8 @@ document.getElementById('generate').onclick=async()=>{
 
   function exportFrame(now){
    if(!recording)return;
-
    const elapsed=(now-start)/1000;
    const total=totalDuration();
-
    draw(Math.min(elapsed,total));
 
    if(elapsed<total){
@@ -525,9 +560,7 @@ document.getElementById('generate').onclick=async()=>{
    }else{
     draw(total-.001);
     setTimeout(()=>{
-     if(recording&&recorder&&recorder.state!=='inactive'){
-      recorder.stop();
-     }
+     if(recording&&recorder&&recorder.state!=='inactive')recorder.stop();
     },150);
    }
   }
@@ -538,30 +571,15 @@ document.getElementById('generate').onclick=async()=>{
   if(recorder&&recorder.state!=='inactive'){
    try{recorder.stop();}catch(e){}
   }
-  finishRecording();
-  message.textContent='Something went wrong. Try Chrome or use fewer pictures.';
- }
-
- function finishRecording(){
-  recording=false;
-  generateBtn.disabled=false;
-  generateBtn.textContent='Create and download video';
-  if(audioElement&&audioStarted){
-   audioElement.pause();
-   audioElement.currentTime=0;
-  }
-  if(stream){
-   stream.getTracks().forEach(track=>track.stop());
-  }
+  finish();
+  message.textContent='Something went wrong. Try Chrome or fewer pictures.';
  }
 };
 
 draw(0);
 </script>
-
 </body>
 </html>
 
 
-
-
+   
